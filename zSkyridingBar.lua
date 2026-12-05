@@ -231,7 +231,7 @@ end
 
 local function getFontPath(fontName)
     local LSM = LibStub("LibSharedMedia-3.0")
-    return LSM:Fetch("font", fontName) or "Fonts\\FRIZQT__.TTF"
+    return LSM:Fetch("font", fontName) or "Interface\\Addons\\zSkyridingBar\\Assets\\Fonts\\homespun.ttf"
 end
 
 local SNAP_THRESHOLD = 10 -- pixels
@@ -423,6 +423,8 @@ end
 function zSkyridingBar:OnInitialize()
     self.db = LibStub("AceDB-3.0"):New("zSkyridingBarDB", defaults, "Default")
     self:SeedBuiltinProfiles()
+
+    LibStub("LibSharedMedia-3.0"):Register("font", "Homespun", "Interface\\Addons\\zSkyridingBar\\Assets\\Fonts\\homespun.ttf")
 
     local eventFrame = CreateFrame("Frame")
     eventFrame:RegisterEvent("ADDON_LOADED")
@@ -1289,10 +1291,6 @@ end
 
 -- Event handlers
 function zSkyridingBar:OnAddonLoaded()
-    -- Register custom font with LibSharedMedia
-    local LSM = LibStub("LibSharedMedia-3.0")
-    LSM:Register("font", "Homespun", "Interface\\Addons\\zSkyridingBar\\Assets\\Fonts\\homespun.ttf")
-
     self:CheckSkyridingAvailability()
 end
 
